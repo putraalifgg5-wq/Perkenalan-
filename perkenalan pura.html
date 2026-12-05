@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halo, aku Putra Alif!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#D6E5E0; --dot:#C3D6D0; --head:#FFFFFF; --in:#FFFFFF; --out:#BDE9B0; --ink:#1B2A2A; --muted:#5C6F6D;
+  --sun:#FFD84D; --coral:#FF7A59;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1A1A;--dot:#162424;--head:#16252A;--in:#1E2E31;--out:#245C46;--ink:#EEF3F0;--muted:#9DB2AE;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1A1A;--dot:#162424;--head:#16252A;--in:#1E2E31;--out:#245C46;--ink:#EEF3F0;--muted:#9DB2AE;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;
+  background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.5px,transparent 1.6px);background-size:22px 22px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--head);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bar{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.ava{width:44px;height:44px;border-radius:50%;background:var(--sun);color:#1B2A2A;display:grid;place-items:center;font-weight:800;flex:none;transform:rotate(-6deg)}
+.who{flex:1;min-width:0;line-height:1.2}
+.who b{display:block;font-size:1.05rem}
+.who span{font-size:.85rem;color:var(--muted)}
+.who i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2DBE60;margin-right:5px}
+.toggle{border:0;background:transparent;color:var(--ink);font-size:1.3rem;width:40px;height:40px;border-radius:50%;cursor:pointer}
+.toggle:focus-visible,.send:focus-visible,.link:focus-visible,.card:focus-visible,.input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+.chat{max-width:560px;margin:0 auto;padding:18px 14px 24px;display:flex;flex-direction:column;gap:8px}
+.day{align-self:center;background:var(--in);color:var(--muted);font-size:.8rem;padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.msg{max-width:84%;padding:9px 14px;border-radius:4px 18px 18px 18px;background:var(--in);box-shadow:0 1px 1px rgba(0,0,0,.08);word-wrap:break-word}
+.msg.out{align-self:flex-end;background:var(--out);border-radius:18px 4px 18px 18px}
+.msg.pop{animation:pop .28s ease-out}
+@keyframes pop{from{transform:scale(.92) translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.msg.big{padding:8px 8px 6px;max-width:94%;width:100%}
+.cap{font-size:.88rem;color:var(--muted);margin:8px 6px 2px}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;font-size:1.35rem}
+
+.typing{align-self:flex-start;background:var(--in);border-radius:4px 18px 18px 18px;padding:12px 16px;display:flex;gap:5px}
+.typing b{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
+/* kartu nama */
+.stage{perspective:1000px}
+.card{position:relative;display:block;width:100%;aspect-ratio:1.7;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:#1B2A2A;text-align:left;
+  transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;padding:16px 18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.front{background:var(--sun);box-shadow:inset 0 0 0 2px rgba(27,42,42,.15)}
+.front::after{content:"";position:absolute;right:-30px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:var(--coral);opacity:.9}
+.back{background:#FFFDF5;transform:rotateY(180deg);box-shadow:inset 0 0 0 2px rgba(27,42,42,.15)}
+.cname{display:block;font-size:1.65rem;font-weight:800;line-height:1.05}
+.crole{display:block;font-family:Caveat,cursive;font-size:1.5rem;line-height:1;margin-top:2px}
+.csmall{position:relative;z-index:1;font-size:.82rem;font-weight:700}
+.back ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.92rem;line-height:1.3}
+.back li b{display:block;font-size:.78rem;color:#5C6F6D}
+.back li span{word-break:break-all}
+
+.link{display:block;color:var(--ink);text-decoration:none;font-weight:800;padding:11px 16px}
+.link:hover{filter:brightness(.97)}
+.link small{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
+
+.dock{position:sticky;bottom:0;z-index:9;background:var(--head);box-shadow:0 -1px 0 rgba(0,0,0,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock div{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.input{flex:1;display:block;text-decoration:none;color:var(--muted);background:var(--bg);border-radius:999px;padding:11px 18px}
+.send{width:44px;height:44px;border-radius:50%;background:#25D366;display:grid;place-items:center;text-decoration:none;font-size:1.2rem;color:#fff;flex:none}
+@media (prefers-reduced-motion:reduce){.msg.pop,.typing b{animation:none}.card{transition:none}}
+@media (max-width:360px){.cname{font-size:1.4rem}.face{padding:12px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="ava" aria-hidden="true">PA</div>
+    <div class="who"><b data-fill="namaLengkap">Putra Alif</b><span><i></i><span data-fill="peran">tukang otak-atik</span></span></div>
+    <button class="toggle" id="theme" aria-label="Ganti tema terang atau gelap">🌗</button>
+  </div>
+</header>
+
+<main class="chat" id="chat">
+  <div class="day">Hari ini</div>
+
+  <div class="msg">Halo! 👋</div>
+  <div class="msg">Aku <b data-fill="nama">Putra Alif</b>, <span data-fill="peran2">tukang otak-atik</span>. Makasih udah mampir ya.</div>
+
+  <div class="msg big">
+    <div class="stage">
+      <button class="card" id="card" aria-label="Kartu nama. Ketuk untuk membalik">
+        <span class="face front">
+          <span>
+            <span class="cname" data-fill="namaLengkap">Putra Alif</span>
+            <span class="crole" data-fill="peran">tukang otak-atik</span>
+          </span>
+          <span class="csmall">salam kenal ✌️</span>
+        </span>
+        <span class="face back">
+          <ul>
+            <li><b>WhatsApp</b><span data-fill="waTampil">+62 895-2540-7182</span></li>
+            <li><b>Sociabuzz</b><span data-fill="sbTampil">sociabuzz.com/putraalifgg4/tribe</span></li>
+          </ul>
+          <span class="csmall hand" style="font-size:1.15rem">ketuk lagi buat balik</span>
+        </span>
+      </button>
+    </div>
+    <p class="cap">Ini kartu namaku. Ketuk aja buat dibalik.</p>
+  </div>
+
+  <div class="msg">Aku suka sama AI, desain, nulis, dan hal-hal sejenisnya. Intinya senang ngoprek sesuatu sampai jadi. 🛠️</div>
+  <div class="msg">Mau ngobrol atau sekadar nyapa? Ketuk aja yang di bawah ya 👇</div>
+
+  <a class="msg out link" id="wa" href="#" target="_blank" rel="noopener">💬 Chat di WhatsApp<small>Mau nanya apa aja, silakan</small></a>
+  <a class="msg out link" id="sb" href="#" target="_blank" rel="noopener">☕ Traktir kopi<small>Kalau suka, boleh lah beliin aku kopi</small></a>
+
+  <div class="msg">Udah, segitu aja. Makasih ya udah mampir! 🙌</div>
+  <div class="typing" id="typing" hidden aria-hidden="true"><b></b><b></b><b></b></div>
+</main>
+
+<div class="dock">
+  <div>
+    <a class="input" id="wa2" href="#" target="_blank" rel="noopener">Ketik pesan…</a>
+    <a class="send" id="wa3" href="#" target="_blank" rel="noopener" aria-label="Kirim pesan lewat WhatsApp">➤</a>
+  </div>
+</div>
+
+<script>
+// Ganti data di bawah ini dengan punyamu
+var P = {
+  nama: "Putra Alif",
+  namaLengkap: "Putra Alif",
+  peran: "tukang otak-atik",
+  peran2: "tukang otak-atik",
+  wa: "6289525407182",
+  waTampil: "+62 895-2540-7182",
+  waPesan: "Halo Putra, aku nemu halaman perkenalanmu. Boleh kenalan?",
+  sociabuzz: "https://sociabuzz.com/putraalifgg4/tribe",
+  sbTampil: "sociabuzz.com/putraalifgg4/tribe"
+};
+document.querySelectorAll("[data-fill]").forEach(function(el){
+  var k = el.getAttribute("data-fill");
+  if (P[k]) el.textContent = P[k];
+});
+var waUrl = "https://wa.me/" + P.wa + "?text=" + encodeURIComponent(P.waPesan);
+["wa","wa2","wa3"].forEach(function(id){ document.getElementById(id).href = waUrl; });
+document.getElementById("sb").href = P.sociabuzz;
+document.title = "Halo, aku " + P.nama + "!";
+
+var card = document.getElementById("card");
+card.addEventListener("click", function(){ card.classList.toggle("flip"); });
+
+var root = document.documentElement;
+document.getElementById("theme").addEventListener("click", function(){
+  var dark = root.getAttribute("data-theme") === "dark" ||
+    (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+});
+
+// pesan muncul satu per satu, seperti lagi diketik
+var msgs = [].slice.call(document.querySelectorAll(".chat > .msg"));
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  var typing = document.getElementById("typing"), i = 0;
+  msgs.forEach(function(m){ m.hidden = true; });
+  (function next(){
+    if (i >= msgs.length) { typing.hidden = true; return; }
+    var m = msgs[i], out = m.classList.contains("out");
+    typing.hidden = out;
+    if (!out) m.parentNode.insertBefore(typing, m);
+    setTimeout(function(){
+      typing.hidden = true; m.hidden = false; m.classList.add("pop");
+      m.scrollIntoView({behavior:"smooth", block:"nearest"});
+      i++; setTimeout(next, 250);
+    }, out ? 350 : (i === 0 ? 500 : 850));
+  })();
+}
+</script>
+</body>
+</html>
